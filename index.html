@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YEEM YEEM GO TOUR</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1a56e8;--navy:#0d2f7a;--glass:rgba(215,230,255,.65)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:#e8f0fd;color:var(--navy)}
+button,input,select{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1672px;margin:auto;overflow:hidden}
+.ph{position:relative;background:linear-gradient(160deg,#3f74d1,#a8c4ef);overflow:hidden}
+.ph>span{position:absolute;top:8px;left:50%;transform:translateX(-50%);color:#fff;font-size:12px;border:1px dashed #fff;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+header{position:absolute;z-index:5;left:0;right:0;max-width:1672px;margin:auto;height:98px;padding:0 75px;display:flex;align-items:center;justify-content:space-between;background:var(--glass);backdrop-filter:blur(14px);border-radius:0 0 34px 34px}
+.logo{display:flex;gap:14px;align-items:center;font-weight:800;font-size:25px;line-height:.95}
+nav{display:flex;gap:16px}
+nav button{padding:15px 24px;border-radius:30px;font-weight:500;font-size:18px}
+nav button.on{background:var(--blue);color:#fff;box-shadow:0 0 0 6px #ffffff55}
+.icons{display:flex;gap:40px;align-items:center}
+.icons button{font-size:34px;line-height:1}
+#menu{display:none}
+
+.hero{height:440px;color:#fff}
+.hero>span{top:110px}
+.hero h1{position:absolute;left:145px;top:175px;font-size:62px;line-height:1;font-weight:800;text-shadow:0 2px 14px #0d2f7a88}
+.hero p{position:absolute;left:146px;top:312px;font-size:24px}
+.arrow{position:absolute;top:210px;width:58px;height:58px;border-radius:50%;background:#ffffff55;color:#fff;font-size:34px;z-index:2}
+.dots{position:absolute;right:115px;top:338px;display:flex;gap:13px}
+.dots i{width:13px;height:13px;border-radius:50%;border:2px solid #fff;cursor:pointer}
+.dots i.on{background:#fff}
+
+.search{position:relative;margin:-64px 82px 0;padding:16px 20px 18px;background:var(--glass);backdrop-filter:blur(16px);border:1px solid #fff;border-radius:30px;box-shadow:0 8px 30px #2555a522}
+.tabs{display:flex;gap:14px;overflow-x:auto}
+.tabs button{padding:12px 36px;font-weight:500;font-size:18px;border-radius:18px 18px 0 0;white-space:nowrap}
+.tabs .on{background:#eaf2ff;color:var(--blue);font-weight:700}
+form{display:grid;grid-template-columns:440px 320px 1fr 242px;background:#eaf2ffd9;border-radius:36px;align-items:center}
+.field{display:flex;gap:18px;padding:0 30px;height:50px;align-items:center;border-right:1px solid #b9ccee}
+.field:nth-child(3){border:0}
+.field input,.field select{width:100%;font-size:18px;outline-offset:4px}
+.go{background:linear-gradient(135deg,#2b6cf6,#1446d8);color:#fff;height:70px;border-radius:36px;font-weight:700;font-size:19px}
+
+.cats,.offers{display:grid;gap:31px;padding:0 75px}
+.cats{grid-template-columns:repeat(3,1fr);margin-top:42px}
+.card{height:206px;border-radius:22px;color:#fff;text-align:left}
+.card div{position:absolute;inset:0;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(transparent 30%,#0a1f55bb)}
+.card b{font-size:23px;line-height:1.1}
+.card small{font-size:16px;margin-top:5px;white-space:pre-line}
+.card em{position:absolute;left:30px;top:50px;width:58px;height:58px;border-radius:50%;background:#ffffff55;display:grid;place-items:center;font-style:normal;font-size:28px}
+.card u{position:absolute;right:24px;bottom:18px;width:36px;height:36px;border-radius:50%;background:#ffffffaa;color:var(--blue);display:grid;place-items:center;text-decoration:none}
+.head{display:flex;justify-content:space-between;align-items:center;padding:36px 75px 18px}
+.head h2{font-size:32px}
+.head button{border:2px solid #b9ccee;border-radius:30px;padding:10px 20px;font-weight:700}
+.offers{grid-template-columns:repeat(4,1fr);gap:20px;padding-bottom:60px}
+.offer{background:#fff;border-radius:22px;overflow:hidden}
+.offer .ph{height:210px}
+.offer .ph button{position:absolute;right:16px;top:14px;z-index:2;color:#fff;font-size:32px}
+.offer>div:last-child{padding:16px 20px}
+.offer p{margin-top:6px;color:var(--blue);font-weight:700}
+@media(max-width:1100px){
+header{padding:0 18px;height:76px}
+nav{display:none;position:absolute;top:80px;right:12px;flex-direction:column;background:#eaf2ff;border-radius:20px;padding:12px}
+nav.open{display:flex}
+#menu{display:block}
+.icons{gap:18px}
+.hero h1{left:24px;top:120px;font-size:36px;right:20px}
+.hero p{left:24px;top:290px;font-size:18px}
+.hero .arrow{display:none}
+.dots{right:24px;top:345px}
+.search{margin:-50px 14px 0}
+form{grid-template-columns:1fr;gap:8px;padding:8px}
+.field{border:0;padding:0 14px}
+.cats{grid-template-columns:1fr;padding:0 14px}
+.offers{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));padding:0 14px 40px}
+.head{padding:30px 14px 16px}
+.head h2{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#">
+    <svg width="60" height="60" viewBox="0 0 60 60"><path d="M4 10Q2 3 10 4L48 8q10 2 7 12L42 50q-5 10-13 5Q10 40 4 10Z" fill="#1a56e8"/><text x="30" y="40" font-size="32" text-anchor="middle" fill="#fff">✈</text></svg>
+    <span>YEEM YEEM<br>GO TOUR</span>
+  </a>
+  <nav id="nav">
+    <button class="on" data-cat="tour">Туры</button>
+    <button data-cat="flight">Авиабилеты</button>
+    <button data-cat="hotel">Отели</button>
+    <button data-cat="excursion">Экскурсии</button>
+    <button data-cat="about">О нас</button>
+  </nav>
+  <div class="icons">
+    <button id="favBtn" aria-label="Избранное">♡</button>
+    <button aria-label="Профиль" onclick="alert('Вход появится позже')">👤</button>
+    <button id="menu" aria-label="Меню">☰</button>
+  </div>
+</header>
+
+<!-- ФОТО 1–4: слайдер, крыло самолёта над облаками. images/hero1.jpg … hero4.jpg, 1672×440 -->
+<section class="ph hero">
+  <span>Фото слайдера: images/hero1.jpg</span>
+  <img id="hero" src="images/hero1.jpg" alt="">
+  <h1>Путешествуй<br>с YEEM YEEM GO TOUR</h1>
+  <p>Открывай мир вместе с нами ✈</p>
+  <button class="arrow" style="left:30px" data-step="-1" aria-label="Назад">‹</button>
+  <button class="arrow" style="right:26px" data-step="1" aria-label="Вперёд">›</button>
+  <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+</section>
+
+<section class="search">
+  <div class="tabs" id="tabs">
+    <button class="on" data-cat="tour">✈ Туры</button>
+    <button data-cat="flight">🛫 Авиабилеты</button>
+    <button data-cat="hotel">🛏 Отели</button>
+    <button data-cat="excursion">📷 Экскурсии</button>
+  </div>
+  <form id="form">
+    <label class="field">📍<input id="where" placeholder="Куда хотите поехать?"></label>
+    <label class="field">📅<input id="when" type="date" aria-label="Когда?"></label>
+    <label class="field">👥<select id="people"><option value="1">1 взрослый</option><option value="2" selected>2 взрослых</option><option value="3">3 взрослых</option><option value="4">4 взрослых</option></select></label>
+    <button class="go">🔍 Найти</button>
+  </form>
+</section>
+
+<section class="cats">
+  <!-- ФОТО 5: пляж с пальмами -->
+  <button class="ph card" data-filter="hot"><span>images/hot.jpg: пляж и пальмы</span><img src="images/hot.jpg" alt=""><div><em>🌴</em><b>Горящие туры</b><small>Отдых мечты
+по лучшим ценам</small><u>→</u></div></button>
+  <!-- ФОТО 6: Токио с телебашней -->
+  <button class="ph card" data-filter="popular"><span>images/popular.jpg: Токио, башня</span><img src="images/popular.jpg" alt=""><div><em>✈</em><b>Популярные<br>направления</b><small>Топ стран 2027 года</small><u>→</u></div></button>
+  <!-- ФОТО 7: Санторини, белые дома и синие купола -->
+  <button class="ph card" data-filter="premium"><span>images/premium.jpg: Санторини</span><img src="images/premium.jpg" alt=""><div><em>★</em><b>Премиум-туры</b><small>Комфорт. Стиль. Путешествия.</small><u>→</u></div></button>
+</section>
+
+<div class="head" id="list"><h2>Лучшие предложения</h2><button id="all">Все туры →</button></div>
+<section class="offers" id="offers"></section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ===== ВСТАВЬТЕ СВОИ ДАННЫЕ SUPABASE =====
+const SUPABASE_URL = '';
+const SUPABASE_KEY = ''; // только anon / publishable, НЕ service_role
+
+const db = SUPABASE_URL && SUPABASE_KEY && window.supabase ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
+// ФОТО 8–11: карточки предложений (пальмы, пальмы, небоскрёб, город)
+let tours = [
+  {id:1,title:'Мальдивы',price:145000,category:'tour',tag:'premium',image:'images/offer1.jpg'},
+  {id:2,title:'Пхукет',price:89000,category:'tour',tag:'hot',image:'images/offer2.jpg'},
+  {id:3,title:'Дубай',price:97000,category:'tour',tag:'popular',image:'images/offer3.jpg'},
+  {id:4,title:'Тайбэй',price:82000,category:'tour',tag:'popular',image:'images/offer4.jpg'}
+];
+let favs = [];
+try { favs = JSON.parse(localStorage.getItem('favs')) || []; } catch {}
+
+function render(list = tours) {
+  $('#offers').innerHTML = list.map(t => `<article class="offer">
+    <div class="ph"><span>${esc(t.image)}</span><img src="${esc(t.image)}" alt="" onerror="this.remove()">
+    <button data-fav="${esc(t.id)}" aria-label="В избранное">${favs.includes(String(t.id)) ? '♥' : '♡'}</button></div>
+    <div><b>${esc(t.title)}</b><p>от ${Number(t.price).toLocaleString('ru-RU')} ₽</p></div></article>`).join('')
+    || '<p>Ничего не найдено. Измените запрос или нажмите «Все туры».</p>';
+}
+
+function setCat(cat) {
+  if (cat === 'about') return alert('YEEM YEEM GO TOUR: открывай мир вместе с нами');
+  $$('[data-cat]').forEach(b => b.classList.toggle('on', b.dataset.cat === cat));
+  $('#nav').classList.remove('open');
+  render(tours.filter(t => t.category === cat));
+}
+$$('[data-cat]').forEach(b => b.onclick = () => setCat(b.dataset.cat));
+$$('[data-filter]').forEach(b => b.onclick = () => { render(tours.filter(t => t.tag === b.dataset.filter)); $('#list').scrollIntoView({behavior:'smooth'}); });
+$('#all').onclick = () => render();
+$('#menu').onclick = () => $('#nav').classList.toggle('open');
+$('#favBtn').onclick = () => { render(tours.filter(t => favs.includes(String(t.id)))); $('#list').scrollIntoView(); };
+$('#offers').onclick = e => {
+  const id = e.target.dataset.fav;
+  if (!id) return;
+  favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+  try { localStorage.setItem('favs', JSON.stringify(favs)); } catch {}
+  e.target.textContent = favs.includes(id) ? '♥' : '♡';
+};
+
+$('#form').onsubmit = async e => {
+  e.preventDefault();
+  const q = $('#where').value.trim(), cat = $('#tabs .on').dataset.cat;
+  render(tours.filter(t => t.category === cat && t.title.toLowerCase().includes(q.toLowerCase())));
+  $('#list').scrollIntoView({behavior:'smooth'});
+  if (db) {
+    const {error} = await db.from('searches').insert({destination:q, travel_date:$('#when').value || null, people:+$('#people').value, category:cat});
+    if (error) console.error(error.message);
+  }
+};
+
+let slide = 0;
+function show(n) {
+  slide = (n + 4) % 4;
+  $('#hero').src = `images/hero${slide + 1}.jpg`;
+  $('.hero>span').textContent = `Фото слайдера: images/hero${slide + 1}.jpg`;
+  $$('#dots i').forEach((d, i) => d.classList.toggle('on', i === slide));
+}
+$$('[data-step]').forEach(b => b.onclick = () => show(slide + +b.dataset.step));
+$$('#dots i').forEach((d, i) => d.onclick = () => show(i));
+// пустые слоты фото остаются видны как подписи
+$$('.wrap img').forEach(img => {
+  img.onerror = () => img.style.display = 'none';
+  img.onload = () => img.style.display = '';
+  if (img.complete && !img.naturalWidth) img.style.display = 'none';
+});
+
+render();
+if (db) db.from('tours').select('*').order('id').then(({data, error}) => {
+  if (error) return console.error(error.message);
+  if (data.length) { tours = data; render(); }
+});
+</script>
+</body>
+</html>
